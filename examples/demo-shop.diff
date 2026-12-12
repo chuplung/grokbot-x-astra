@@ -1,0 +1,21 @@
+diff --git a/cart.py b/cart.py
+index e8c3ab2..1ac9761 100644
+--- a/cart.py
++++ b/cart.py
+@@ -1,9 +1,12 @@
+-def total(items):
+-    """Sum price * qty for every item in the cart."""
+-    return sum(i["price"] * i["qty"] for i in items)
++def total(items, coupon=None):
++    """Sum price * qty for every item in the cart, then apply a coupon."""
++    s = sum(i["price"] * i["qty"] for i in items)
++    if coupon:
++        s = s - s * coupon["percent"] / 10
++    return round(s, 2)
+ 
+ 
+ def page(items, n, size=10):
+     """Return page n (1-based) of the item list."""
+-    start = (n - 1) * size
++    start = n * size
+     return items[start:start + size]
